@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026财务职能线岗位历练机会</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, #1a5fb4 0%, #2e7d32 100%);
+            color: white;
+            padding: 32px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* 列表区域 */
+        .list-section {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            color: #1a5fb4;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #1a5fb4;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .job-card:hover {
+            box-shadow: 0 4px 16px rgba(26,95,180,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .job-card .job-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        
+        .job-card .job-org {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .job-card .job-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .job-card .tag {
+            background: #e8f0fe;
+            color: #1a5fb4;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        
+        /* 详情区域 */
+        .detail-section {
+            display: none;
+        }
+        
+        .detail-section:target {
+            display: block;
+        }
+        
+        .detail-section:target ~ .list-section {
+            display: none;
+        }
+        
+        .detail-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1a5fb4;
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 16px;
+        }
+        
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        
+        .detail-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .detail-org {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 12px 14px;
+            border-radius: 10px;
+        }
+        
+        .info-item .label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        
+        .info-item .value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .info-item.full {
+            grid-column: 1 / -1;
+        }
+        
+        .detail-block {
+            margin-bottom: 20px;
+        }
+        
+        .detail-block:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-block h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a5fb4;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            border-left: 3px solid #1a5fb4;
+        }
+        
+        .detail-block p, .detail-block li {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+        }
+        
+        .detail-block ul {
+            padding-left: 20px;
+        }
+        
+        .detail-block li {
+            margin-bottom: 6px;
+        }
+        
+        /* 悬浮返回按钮 */
+        .float-back {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1a5fb4;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(26,95,180,0.3);
+            z-index: 100;
+            display: none;
+        }
+        
+        .detail-section:target ~ .float-back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .float-back:hover {
+            background: #1552a0;
+        }
+        
+        /* 列表页默认显示，详情页默认隐藏 */
+        .list-section {
+            display: block;
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- 列表页 -->
+    <div class="list-section" id="list">
+        <div class="header">
+            <h1>📋 2026财务职能线岗位历练机会</h1>
+            <p>板块开放 · 5个岗位等你来</p>
+        </div>
+        
+        <div style="padding: 20px 0;">
+            <p class="section-title">选择岗位查看详情</p>
+            
+            <a href="#pos-1" class="job-card">
+                <div class="job-title">💰 资金管理岗位</div>
+                <div class="job-org">集装箱总部—资金外汇部</div>
+                <div class="job-tags">
+                    <span class="tag">东莞松山湖</span>
+                    <span class="tag">3-9个月</span>
+                    <span class="tag">1-2人</span>
+                </div>
+            </a>
+            
+            <a href="#pos-2" class="job-card">
+                <div class="job-title">🏛️ 税务管理岗位</div>
+                <div class="job-org">安瑞科控股深圳公司—财务部门</div>
+                <div class="job-tags">
+                    <span class="tag">深圳</span>
+                    <span class="tag">12个月</span>
+                    <span class="tag">1人</span>
+                </div>
+            </a>
+            
+            <a href="#pos-3" class="job-card">
+                <div class="job-title">💵 资金岗位</div>
+                <div class="job-org">安瑞科控股有限公司—财务部门</div>
+                <div class="job-tags">
+                    <span class="tag">香港或深圳</span>
+                    <span class="tag">12个月</span>
+                    <span class="tag">1人</span>
+                </div>
+            </a>
+            
+            <a href="#pos-4" class="job-card">
+                <div class="job-title">📊 合并报表会计</div>
+                <div class="job-org">安瑞科深圳公司—财务部门</div>
+                <div class="job-tags">
+                    <span class="tag">深圳</span>
+                    <span class="tag">12个月</span>
+                    <span class="tag">1人</span>
+                </div>
+            </a>
+            
+            <a href="#pos-5" class="job-card">
+                <div class="job-title">🏭 成本会计岗位</div>
+                <div class="job-org">石家庄安瑞科气体机械—财务部</div>
+                <div class="job-tags">
+                    <span class="tag">石家庄</span>
+                    <span class="tag">6-12个月</span>
+                    <span class="tag">1人</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>扫码查看岗位详情</p>
+        </div>
+    </div>
+    
+    <!-- 岗位1详情 -->
+    <div class="detail-section" id="pos-1">
+        <div class="detail-container">
+            <a href="#list" class="back-btn">← 返回岗位列表</a>
+            
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-title">💰 资金管理岗位</div>
+                    <div class="detail-org">中集集装箱（集团）有限公司—资金外汇部</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">历练人数</div>
+                        <div class="value">1-2人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练周期</div>
+                        <div class="value">3-9个月</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练地点</div>
+                        <div class="value">东莞松山湖</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练方式</div>
+                        <div class="value">借用 / 兼职</div>
+                    </div>
+                    <div class="info-item full">
+                        <div class="label">期待来源组织</div>
+                        <div class="value">集装箱板块下属企业</div>
+                    </div>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>历练内容及收益</h3>
+                    <p><strong>历练内容：</strong></p>
+                    <ul>
+                        <li>基于26年B1资金预算批复跟进下属企业执行情况；完成26年B2资金预算编制及27年B1资金预算预沟通审核；参与完成26年资金预算工作复盘总结。</li>
+                        <li>完成历练期间集装箱整体滚动资金计划编制、月度偏差分析以及对下属企业资金计划的月度评价。</li>
+                        <li>完成历练期间集装箱相关资金管理定常报告的编制，以及参与完成资金管理审计沟通。</li>
+                        <li>参与完成集团司库项目一期模块建设在集装箱的推动工作，包括但不限于企业需求调研与沟通，模块功能蓝图设计，系统上线测试及试运行与推广等。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>历练收益：</strong></p>
+                    <ul>
+                        <li>提升资金管理相关专业能力：深度参与集装箱总部资金预算、资金计划、资金报告等工作，熟悉资金预算管理全流程及整体资金管理概况。</li>
+                        <li>积累业财融合经验：深度参与集团司库项目建设及在集装箱的推动工作，了解资金系统项目实施全流程。</li>
+                        <li>拓展跨部门沟通协调能力：涉及与集装箱总部多部门、集团总部多部门、集装箱企业同事的多形式协调沟通。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>申请条件</h3>
+                    <p><strong>工作经验要求：</strong></p>
+                    <ul>
+                        <li>在企业从事资金管理相关工作，对于资金预算管理、资金计划管理有一定的实操经验，对于融资授信担保业务有一定的了解。</li>
+                        <li>熟悉企业业务，熟悉企业财务系统及相关业务系统，对于企业资金业务管理与信息系统的关联性有一定的思考和理解。</li>
+                        <li>具有较强的数据整理和分析能力，有较丰富的独立汇报及报表制作经验。</li>
+                        <li>具备一定的跨组织、跨部门沟通协调能力。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>知识/技能/能力要求：</strong></p>
+                    <ul>
+                        <li>信息管理、财务管理、金融投资相关专业，具备企业资金管理相关岗位工作经验。</li>
+                        <li>熟练使用办公软件，SAP和资金系统等相关财务软件。</li>
+                        <li>工作积极主动，认真负责，自驱力强；善于沟通问题、解决问题。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>备注</h3>
+                    <p>若最终选定1人历练，则历练时长不短于3个月、不超过9个月；若最终选定2人历练，则各自历练时长不短于3个月，且2人累计历练时长不超过12个月。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 岗位2详情 -->
+    <div class="detail-section" id="pos-2">
+        <div class="detail-container">
+            <a href="#list" class="back-btn">← 返回岗位列表</a>
+            
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-title">🏛️ 税务管理岗位</div>
+                    <div class="detail-org">安瑞科控股深圳公司—财务部门</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">历练人数</div>
+                        <div class="value">1人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练周期</div>
+                        <div class="value">12个月</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练地点</div>
+                        <div class="value">深圳</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练方式</div>
+                        <div class="value">借用 / 兼职</div>
+                    </div>
+                    <div class="info-item full">
+                        <div class="label">期待来源组织</div>
+                        <div class="value">集团 / 板块 / 企业</div>
+                    </div>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>历练内容及收益</h3>
+                    <p><strong>历练内容：</strong></p>
+                    <ul>
+                        <li>协助境内、外税务筹划方案的出具，为成员企业面对的税务问题进行指导。</li>
+                        <li>CTAXI系统的日常维护，及时解决用户问题。</li>
+                        <li>负责根据集团要求，收集整理审核板块税务合规信息，按要求提供财务数据。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>历练收益：</strong></p>
+                    <ul>
+                        <li>接触集团整体的税务架构，理解如何在不同国家（地区）的税制间进行平衡、利用税收协定、设计利润归属与价值链布局。</li>
+                        <li>了解总部制定的税务制度、风险控制标准、转让定价政策背后是基于哪些集团战略（如融资安排、IP持有等）。</li>
+                        <li>参与税务系统维护及用户支持，了解集团如何通过系统实现数据自动采集、风险预警。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>申请条件</h3>
+                    <p><strong>工作经验要求：</strong></p>
+                    <ul>
+                        <li>1年以上、3年以内的基层实务经验。</li>
+                        <li>有直接从事税务专员/税务会计工作的经验。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>知识/技能/能力要求：</strong></p>
+                    <ul>
+                        <li>了解预提所得税、税收协定、常设机构、转让定价的基本概念。</li>
+                        <li>具有快速学习与抗压能力。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 岗位3详情 -->
+    <div class="detail-section" id="pos-3">
+        <div class="detail-container">
+            <a href="#list" class="back-btn">← 返回岗位列表</a>
+            
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-title">💵 资金岗位</div>
+                    <div class="detail-org">安瑞科控股有限公司—财务部门</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">历练人数</div>
+                        <div class="value">1人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练周期</div>
+                        <div class="value">12个月</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练地点</div>
+                        <div class="value">香港或深圳</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练方式</div>
+                        <div class="value">借用 / 兼职</div>
+                    </div>
+                    <div class="info-item full">
+                        <div class="label">期待来源组织</div>
+                        <div class="value">集团 / 板块 / 企业</div>
+                    </div>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>历练内容及收益</h3>
+                    <p><strong>历练内容：</strong></p>
+                    <p>协助总部资金人员为安瑞科集团在海外市场的资金筹集、结构优化与风险控制，确保境外业务发展有低成本、可持续的资金支持。</p>
+                    <ul>
+                        <li>对接境外银行，协助处理境外银行融资，完成具体融资项目的落地，包括审阅融资条款，与银行沟通各项融资事项。</li>
+                        <li>协助公开市场发行债券/可转债等项目的跟进，与外部会计师、律师、银行、券商等多方服务机构对接。</li>
+                        <li>与集团内部资金部、财务部、法务部、税务部、业务部门协作，确保融资落地并满足境外项目实际用款节奏。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>历练收益：</strong></p>
+                    <ul>
+                        <li>看懂资本结构如何影响公司战略：体验与理解"融资决策-投资回报-股东价值"的传导逻辑。</li>
+                        <li>建立全球宏观视角：跟踪美联储利率、人民币汇率、离岸债券市场波动、国际制裁名单变化，养成从"全球流动性-监管风向-集团资金安全"角度思考的职业习惯。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>申请条件</h3>
+                    <p><strong>工作经验要求：</strong></p>
+                    <ul>
+                        <li>有基础的财务资金工作经验。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>知识/技能/能力要求：</strong></p>
+                    <ul>
+                        <li>英文较好，学习能力强。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 岗位4详情 -->
+    <div class="detail-section" id="pos-4">
+        <div class="detail-container">
+            <a href="#list" class="back-btn">← 返回岗位列表</a>
+            
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-title">📊 合并报表会计</div>
+                    <div class="detail-org">安瑞科深圳公司—财务部门</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">历练人数</div>
+                        <div class="value">1人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练周期</div>
+                        <div class="value">12个月</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练地点</div>
+                        <div class="value">深圳</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练方式</div>
+                        <div class="value">借用 / 兼职</div>
+                    </div>
+                    <div class="info-item full">
+                        <div class="label">期待来源组织</div>
+                        <div class="value">集团 / 板块 / 企业</div>
+                    </div>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>历练内容及收益</h3>
+                    <p><strong>历练内容：</strong></p>
+                    <ul>
+                        <li>合并报表部分工作。</li>
+                        <li>收集、核对、分析数据。</li>
+                        <li>中年报底稿编制。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>历练收益：</strong></p>
+                    <ul>
+                        <li>学习合并报表逻辑。</li>
+                        <li>学习蓝科合并报表系统使用方法。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>申请条件</h3>
+                    <p><strong>工作经验要求：</strong></p>
+                    <ul>
+                        <li>3年以上企业总账会计经验，或1年以上合并报表经验。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>知识/技能/能力要求：</strong></p>
+                    <ul>
+                        <li>无特殊要求。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 岗位5详情 -->
+    <div class="detail-section" id="pos-5">
+        <div class="detail-container">
+            <a href="#list" class="back-btn">← 返回岗位列表</a>
+            
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-title">🏭 成本会计岗位</div>
+                    <div class="detail-org">石家庄安瑞科气体机械有限公司—财务部</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">历练人数</div>
+                        <div class="value">1人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练周期</div>
+                        <div class="value">6-12个月</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练地点</div>
+                        <div class="value">石家庄</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">历练方式</div>
+                        <div class="value">借用 / 兼职</div>
+                    </div>
+                    <div class="info-item full">
+                        <div class="label">期待来源组织</div>
+                        <div class="value">制造业企业</div>
+                    </div>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>历练内容及收益</h3>
+                    <p><strong>历练内容：</strong></p>
+                    <ul>
+                        <li>独立开展月度成本、产品毛利及产品线盈利专项分析。</li>
+                        <li>参与公司成本改善、降本增效专项工作，落地成本优化相关举措。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>历练收益：</strong></p>
+                    <ul>
+                        <li>具备独立完成成本核算、多维度经营盈利分析的专业能力。</li>
+                        <li>积累精益成本管理实操经验，具备推进降本增效、落地成本改善项目的综合能力。</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-block">
+                    <h3>申请条件</h3>
+                    <p><strong>工作经验要求：</strong></p>
+                    <ul>
+                        <li>具备制造业完整成本核算实操经验。</li>
+                        <li>能独立开展月度成本分析、产品毛利分析、产品线盈利分析。</li>
+                        <li>全程参与成本改善、降本增效课题、成本改善项目。</li>
+                    </ul>
+                    <p style="margin-top: 12px;"><strong>知识/技能/能力要求：</strong></p>
+                    <ul>
+                        <li>熟练操作SAP系统。</li>
+                        <li>熟悉精益管理。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 悬浮返回按钮 -->
+    <a href="#list" class="float-back">← 返回列表</a>
+
+    <script>
+        // 点击卡片后自动滚动到详情区域
+        document.querySelectorAll('.job-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                // 允许默认跳转行为发生
+                setTimeout(() => {
+                    const target = document.querySelector(window.location.hash);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
